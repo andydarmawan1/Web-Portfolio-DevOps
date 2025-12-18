@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Up a Web App in the Cloud - DevOps Challenge</title>
+    
+    <!-- Google Fonts: Merriweather for the serif title, Inter for the body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        background: '#FBFAF8', // The warm cream background from the image
+                        text: '#1A1A1A',
+                        subtext: '#4A4A4A',
+                        border: '#E5E5E5',
+                        highlight: '#EAEAE8', // Color for the inline code block
+                        cardbg: '#FFF8FA', // Light pink background for the CI/CD box
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom tweaks for specific visuals */
+        .avatar-ring {
+            box-shadow: 0 0 0 2px white;
+        }
+        .inline-tag {
+            background-color: #E5E7EB; /* gray-200 */
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.95em;
+            color: #374151; /* gray-700 */
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin: 0 2px;
+        }
+        /* Custom Button Styling */
+        .home-button {
+            transition: all 0.2s ease-in-out;
+            /* Pastikan tombol memiliki ketinggian yang sama dengan tag PROJECT (32px) */
+            height: 32px; 
+            width: 32px; /* Set width explicit for a perfect square */
+        }
+        .home-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-text font-sans min-h-screen p-6 md:p-12 flex justify-center">
+
+    <main class="w-full max-w-3xl">
+        
+        <!-- HEADER ROW: Tombol Kembali ke Home & Tag PROJECT (Tombol Kembali di samping PROJECT) -->
+        <div class="flex items-center gap-4 mb-4">
+            
+            <!-- Tombol Kembali ke Home (HANYA IKON) -->
+            <!-- Navigasi disetel ke jalur file lokal yang disediakan oleh pengguna -->
+            <button onclick="window.location.href = '../index.html'"
+                    class="home-button inline-flex items-center justify-center p-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            
+            <!-- Top Tag -->
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-gray-300 text-xs font-semibold tracking-wider text-gray-600 bg-white h-8">
+                <span class="w-1.5 h-1.5 rounded-full bg-gray-800"></span>
+                PROJECT
+            </span>
+        </div>
+
+        <!-- Title Section -->
+        <h1 class="font-serif text-4xl md:text-5xl font-medium text-gray-900 mb-4 leading-tight">
+            Set Up a Web App in the Cloud
+        </h1>
+        <p class="text-gray-600 text-lg leading-relaxed">
+            Project 1 of the 7 Day DevOps Challenge - Kick off CI/CD pipeline with this foundational project!
+        </p>
+
+        <!-- Divider untuk memisahkan Title/Subtitle dan Metrics Grid setelah Social Proof dihapus -->
+        <div class="mb-10 pt-4 border-b border-gray-200"></div>
+            
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+            
+            <!-- Difficulty -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center bg-white text-gray-600 shrink-0">
+                    <i data-lucide="gauge" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="text-xs font-bold text-gray-900 tracking-wide uppercase">DIFFICULTY</div>
+                    <div class="text-gray-600">Easy-ish</div>
+                </div>
+            </div>
+
+            <!-- Time -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center bg-white text-gray-600 shrink-0">
+                    <i data-lucide="hourglass" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="text-xs font-bold text-gray-900 tracking-wide uppercase">TIME</div>
+                    <div class="text-gray-600">120 mins</div>
+                </div>
+            </div>
+
+            <!-- Tool Cost -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center bg-white text-gray-600 shrink-0">
+                    <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="text-xs font-bold text-gray-900 tracking-wide uppercase">TOOL COST</div>
+                    <div class="text-gray-600">$0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Details Section -->
+        <div class="space-y-10">
+            
+            <!-- Related Projects -->
+            <div class="flex gap-4 md:gap-6">
+                <div class="shrink-0">
+                    <div class="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center bg-white text-gray-600">
+                        <i data-lucide="wrench" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-gray-900 tracking-wide uppercase mb-3 mt-2">RELATED PROJECTS</h3>
+                    <ul class="space-y-2 text-gray-700 text-sm md:text-base">
+                        <li>
+                            <a href="#" class="underline decoration-gray-400 hover:text-gray-900 decoration-1 underline-offset-2">Set Up an AWS Account for Free</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>
+                            <span class="text-gray-500">Part 1: You are here!</span>
+                        </li>
+                        <li>
+                            <span class="text-gray-500 mr-1">Part 2:</span>
+                            <a href="#" class="underline decoration-gray-400 hover:text-gray-900 decoration-1 underline-offset-2">Connect a GitHub Repo with AWS</a>
+                        </li>
+                        <li>
+                            <span class="text-gray-500 mr-1">Part 3:</span>
+                            <a href="#" class="underline decoration-gray-400 hover:text-gray-900 decoration-1 underline-offset-2">Store Dependencies in CodeArtifact</a>
+                        </li>
+                        <li>
+                            <span class="text-gray-500 mr-1">Part 4:</span>
+                            <a href="#" class="underline decoration-gray-400 hover:text-gray-900 decoration-1 underline-offset-2">Package an App with CodeBuild</a>
+                        </li>
+                        <li>
+                            <span class="text-gray-500 mr-1">Part 5:</span>
+                            <a href="#" class="underline decoration-gray-400 hover:text-gray-900 decoration-1 underline-offset-2">Deploy an App with CodeDeploy</a>
+                        </li>
+                        <li>
+                            <span class="text-gray-500 mr-1">Part 6:</span>
+                            <a href="#" class="underline decoration-gray-400 hover:text-gray-900 decoration-1 underline-offset-2">Automate Your Infrastructure with CloudFormation</a>
+                        </li>
+                        <li>
+                            <span class="text-gray-500 mr-1">Part 7:</span>
+                            <a href="#" class="underline decoration-gray-400 hover:text-gray-900 decoration-1 underline-offset-2">CI/CD with CodePipeline</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Key Concepts -->
+            <div class="flex gap-4 md:gap-6">
+                <div class="shrink-0">
+                    <div class="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center bg-white text-gray-600">
+                        <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-gray-900 tracking-wide uppercase mb-3 mt-2">KEY CONCEPTS</h3>
+                    <ul class="space-y-1 text-gray-700 text-sm md:text-base">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-gray-600"></span>
+                            Amazon EC2
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-gray-600"></span>
+                            VSCode
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Spacer / Divider -->
+        <div class="w-full border-t border-gray-200 mt-12 mb-12"></div>
+
+        <!-- 30 second Summary Section -->
+        <section class="mb-12">
+            <h2 class="font-serif text-3xl font-medium text-gray-900 mb-6 flex items-center gap-2">
+                <i data-lucide="zap" class="w-6 h-6 text-yellow-500 fill-current"></i>
+                30 second Summary
+            </h2>
+            
+            <div class="text-gray-700 space-y-4 text-lg leading-relaxed">
+                <p>
+                    Welcome to <strong class="text-gray-900">Day ONE</strong> of the 7 Day DevOps Challenge!
+                </p>
+                <p>
+                    Today, you'll learn the basics of building a web app using AWS and another tool called 
+                    <span class="inline-tag">
+                        <i data-lucide="terminal-square" class="w-3.5 h-3.5"></i>
+                        VS Code
+                    </span>. 
+                    This will lay the foundation for your DevOps work for the rest of this challenge.
+                </p>
+            </div>
+
+            <!-- Diagram Image Placeholder (Day 1) -->
+            <div class="mt-10 mb-6 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <img src="https://placehold.co/800x250/F8F8F8/787878?text=Placeholder+Diagram+Part+1" 
+                     alt="DevOps Architecture Diagram" 
+                     class="w-full h-auto rounded-lg opacity-90 border border-gray-100">
+            </div>
+            
+            <p class="text-center text-gray-500 text-sm mb-12">What you're building in this project.</p>
+
+        </section>
+
+        <!-- Get Ready To Section -->
+        <section class="mb-16">
+            <h3 class="font-bold text-lg text-gray-900 mb-4">Get ready to:</h3>
+            <ul class="space-y-3 text-gray-700 leading-relaxed">
+                <li class="flex items-start gap-3">
+                    <span class="mt-1">💻</span>
+                    <span>
+                        Launch an <span class="inline-tag"><i data-lucide="server" class="w-3.5 h-3.5"></i> EC2 instance</span>.
+                    </span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="mt-1">🔌</span>
+                    <span>
+                        Use VS Code to set up a remote SSH connection to your EC2 instance.
+                    </span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="mt-1">☕</span>
+                    <span>
+                        Install <span class="inline-tag"><i data-lucide="coffee" class="w-3.5 h-3.5"></i> Maven</span> and <span class="inline-tag"><i data-lucide="code" class="w-3.5 h-3.5"></i> Java</span> and generate a basic web app.
+                    </span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="mt-1">💎</span>
+                    <span>
+                        Edit code <strong>without</strong> VS Code - you'll see why IDEs are so well loved after this!
+                    </span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Wait, what's the challenge Section -->
+        <section class="mb-16">
+            <h2 class="font-serif text-3xl font-medium text-gray-900 mb-4">
+                Wait, what's the 7 Day DevOps Challenge?
+            </h2>
+            <p class="text-gray-600 italic mb-8">Ooooo, glad you asked 😸</p>
+            <p class="text-gray-700 text-lg leading-relaxed">
+                In the <a href="#" class="underline decoration-gray-400 hover:text-gray-900 decoration-1 underline-offset-2 font-medium">7 Day DevOps Challenge</a>, you'll build from scratch a CI/CD pipeline that automates the build and deployment of a web app. This is a 100% hands-on challenge, so get ready to write documentation and add your work to your portfolio along the way (we'll show you how).
+            </p>
+        </section>
+        
+        <!-- CI/CD Explanation Section -->
+        <section class="mb-16">
+            <!-- Boxed Text mimicking image_42ae1f.jpg -->
+            <div class="bg-cardbg p-6 rounded-xl border border-pink-100 shadow-sm">
+                <h3 class="font-serif text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <span role="img" aria-label="Brain emoji">🧠</span>
+                    What's CI/CD? Why do this challenge?
+                </h3>
+                <p class="text-gray-700 leading-relaxed">
+                    A CI/CD (Continuous Integration and Continuous Deployment/Delivery) pipeline is a tool that automates the steps from development (i.e. writing changes to code) to deployment (i.e. making the code changes available to users). This helps engineering teams build and release software much, much faster! That's why most modern tech companies use CI/CD pipelines to ship software to users, and why it's a crucial skill for DevOps Engineers.
+                </p>
+            </div>
+        </section>
+        
+        <!-- Full Challenge Diagram Section -->
+        <section class="mb-16">
+            <!-- Diagram Image Placeholder (Full Challenge) -->
+            <div class="mt-10 mb-6 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <img src="https://placehold.co/800x300/F8F8F8/787878?text=Placeholder+Diagram+Full+Challenge" 
+                     alt="Full 7-Day DevOps Challenge Architecture Diagram" 
+                     class="w-full h-auto rounded-lg opacity-90 border border-gray-100">
+            </div>
+            
+            <p class="text-center text-gray-500 text-sm">Here's what you'll have built by the end of ALL seven projects</p>
+        </section>
+
+        <!-- Video Walkthrough Section -->
+        <section class="mb-16">
+            <p class="text-gray-700 text-lg mb-6 leading-relaxed">
+                Want a complete demo of how to do this project, from start to finish? Check out 
+                <span class="inline-flex items-center gap-1 font-semibold text-gray-900">
+                    our <span role="img" aria-label="Walkthrough emoji">🎬</span> walkthrough with Natasha 🍿
+                </span>
+            </p>
+
+            <!-- Placeholder for YouTube Video (Mimicking the look of the embedded video) -->
+            <div class="relative w-full rounded-xl overflow-hidden shadow-xl border border-gray-200 aspect-video bg-gray-900 flex items-center justify-center">
+                <!-- Placeholder Image (mimicking a thumbnail) -->
+                <img src="https://placehold.co/800x450/111827/FFFFFF?text=Video+Walkthrough+%7C+Day+%231" 
+                     alt="Video Thumbnail Placeholder" 
+                     class="w-full h-full object-cover opacity-60">
+
+                <!-- Title Overlay & Play Button -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-4">
+                    <div class="text-center">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">7-DAY DEVOPS CHALLENGE</p>
+                        <p class="text-3xl font-serif font-medium leading-tight">Build a Web App in the Cloud</p>
+                    </div>
+                    
+                    <!-- Play Button -->
+                    <button class="mt-6 w-16 h-16 bg-red-600 rounded-full flex items-center justify-center transition-transform hover:scale-105 shadow-lg">
+                        <i data-lucide="play" class="w-6 h-6 fill-white text-white"></i>
+                    </button>
+                    
+                    <!-- Bottom text (mimicking YouTube UI) -->
+                    <div class="absolute bottom-4 left-4 right-4 flex justify-between text-xs text-gray-300">
+                        <span>Tonton di YouTube</span>
+                        <div class="flex gap-4">
+                            <!-- Using icons as placeholders for UI elements -->
+                            <i data-lucide="bell" class="w-4 h-4 text-white"></i>
+                            <i data-lucide="share-2" class="w-4 h-4 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Bottom Spacing -->
+        <div class="h-20"></div>
+
+    </main>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

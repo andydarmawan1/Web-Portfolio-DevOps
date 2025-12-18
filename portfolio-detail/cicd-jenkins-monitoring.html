@@ -1,0 +1,184 @@
+<!-- Simpan di: /devops-portfolio/portfolio-detail/cicd-pipeline.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CI/CD Pipeline Monitoring | DevOps Portfolio</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="portfolio-detail.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="project-container">
+        <!-- Header Section -->
+        <header class="project-header">
+            <div class="container">
+                <h1>CI/CD Pipeline Monitoring</h1>
+                <p class="subtitle">Jenkins with Prometheus & Grafana Integration</p>
+                <div class="tech-stack">
+                    <span class="tech-tag jenkins"><i class="fab fa-jenkins"></i> Jenkins</span>
+                    <span class="tech-tag prometheus"><i class="fas fa-chart-line"></i> Prometheus</span>
+                    <span class="tech-tag grafana"><i class="fas fa-chart-pie"></i> Grafana</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Pipeline Flow -->
+        <section class="pipeline-flow container">
+            <h2>Pipeline Architecture</h2>
+            <div class="pipeline-steps">
+                <div class="step">
+                    <div class="step-icon code-commit">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <p>Code Commit</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon build">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <p>Build</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon test">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <p>Test</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon test">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Manual Approve</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon deploy">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <p>Deploy</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon monitor">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <p>Monitor</p>
+                </div>
+            </div>
+            <img src="../assets/images/architecture-cicd.png" alt="CI/CD Architecture" class="pipeline-image">
+        </section>
+
+        <!-- Dashboard Tabs -->
+        <section class="dashboard-section container">
+            <h2>Monitoring Dashboards</h2>
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="jenkins">Jenkins</button>
+                <button class="tab-btn" data-tab="prometheus">Prometheus</button>
+                <button class="tab-btn" data-tab="grafana">Grafana</button>
+            </div>
+            
+            <div class="tab-content active" id="jenkins">
+                <img src="../assets/images/jenkins-dashboard.png" alt="Jenkins Dashboard">
+                <p>Jenkins pipeline metrics showing build success rates and duration trends.</p>
+            </div>
+            
+            <div class="tab-content" id="prometheus">
+                <img src="../assets/images/prometheus.png" alt="Prometheus Dashboard">
+                <p>Prometheus metrics collection for pipeline health monitoring.</p>
+            </div>
+            
+            <div class="tab-content" id="grafana">
+                <img src="../assets/images/grafana-dashboard.png" alt="Grafana Dashboard">
+                <p>Custom Grafana visualization of CI/CD pipeline metrics.</p>
+            </div>
+        </section>
+
+        <!-- Detail Project -->
+        <section class="dashboard-section container">
+            <h2>Detail Project</h2>
+            <div class="presentation-wrapper">
+                <!-- Gambar yang dapat diklik -->
+                <a href="https://docs.google.com/presentation/d/1Sd5DxBKK5t12DzV0sqeUq-9VVs6J3zQJMwgc-UBcTfM/edit?usp=sharing"
+                target="_blank" 
+                class="clickable-presentation">
+                    <img src="../assets/images/slidecicd.png" alt="CI/CD Project Presentation Slides - Implementasi Jenkins, Grafana, dan Prometheus">
+                    <!-- Opsional: Tambah ikon untuk petunjuk visual -->
+                    <div class="view-full-link">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Klik untuk membuka Presentasi Lengkap</span>
+                    </div>
+                </a>
+                <p class="presentation-description">Project ini bisa dilihat detailnya melalui slide presentasi lengkap di Google Slides. <strong>Klik gambar di atas</strong> untuk membuka.</p>
+            </div>
+        </section>
+
+        
+
+        <!-- Back Button -->
+        <div class="project-footer">
+            <a href="../index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Portfolio
+            </a>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="portfolio-detail.js"></script>
+    <script>
+        // Tab Functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Animate metrics
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                
+                if (obj.id === 'successRate') {
+                    obj.innerHTML = Math.floor(progress * (end - start)) + start + '%';
+                } else {
+                    obj.innerHTML = Math.floor(progress * (end - start)) + start;
+                }
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Start animations when in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    if (target.id === 'successRate') animateValue(target, 0, 98, 2000);
+                    if (target.id === 'buildTime') animateValue(target, 0, 4.5, 2000);
+                    if (target.id === 'deployments') animateValue(target, 0, 12, 2000);
+                    observer.unobserve(target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        // Observe metrics
+        document.querySelectorAll('.metric-value').forEach(metric => {
+            observer.observe(metric);
+        });
+    </script>
+</body>
+</html>
